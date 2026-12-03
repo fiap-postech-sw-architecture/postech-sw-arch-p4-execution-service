@@ -108,8 +108,8 @@ def test_concurrency_por_repositorio_sem_cancelar_o_run_em_curso() -> None:
     }
 
 
-def test_dependabot_cobre_o_pin_reutilizavel_na_raiz() -> None:
-    config = _carrega(RAIZ / ".github" / "dependabot.yml")
+def test_dependabot_arquivado_cobre_o_pin_reutilizavel_na_raiz() -> None:
+    config = _carrega(RAIZ / ".github" / "dependabot.yml.disabled")
     actions = [
         bloco
         for bloco in config["updates"]
