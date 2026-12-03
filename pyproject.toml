@@ -20,7 +20,7 @@ dependencies = [
     "cryptography>=50.0.1",  # PYSEC-2026-3552 / CVE-2026-69247 antes da 50.0.1
     "anyio>=4.15.1",  # advisory de out/2026 nas versoes anteriores
     "prometheus-client>=0.26.0",
-    "pika>=1.4.4",
+    "pika>=1.4.4,<1.5",
     "jsonschema>=4.26.0",
     "rfc3339-validator>=0.1.4",
     # Contexto W3C pela outbox e pelo AMQP; exportacao OTLP/gRPC para o Jaeger
