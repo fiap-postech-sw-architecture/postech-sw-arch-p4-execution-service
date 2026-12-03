@@ -2,6 +2,8 @@
 
 Detalhe de [CI/CD](../README.md#cicd) do README. As atualizações automáticas de dependência estão em [dependencias.md](dependencias.md).
 
+Os gatilhos e comandos abaixo dependem do GitHub Actions habilitado neste repositório e no `platform`.
+
 ## Integração contínua
 
 Todo PR para a `main` roda dois workflows, com jobs de nome estável (são os checks obrigatórios do ruleset):
@@ -23,7 +25,7 @@ No reutilizável, `image` publica a imagem com tag do commit, SBOM SPDX e proven
 
 A prova deste caller na `main` inclui imagem, SBOM, digest, kind, smoke, E2E, varredura e `remote-skipped`; o [histórico do CD](https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p4-execution-service/actions/workflows/cd.yml) registra as execuções e seus resultados. O deploy remoto permanece desligado por `DEPLOY_REMOTO_HABILITADO`, sem provedor, `environment`, `id-token` ou `secrets: inherit` no caller. Uma habilitação futura exige alterar deliberadamente o reutilizável e seu teste, seguindo [Nuvem opcional](https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p4-platform/blob/3f7cca2eb555a038b0d2780058ef0e692f93ee8a/docs/operacao/nuvem-opcional.md), e atualizar S; não cabe adicionar steps ao job que usa `uses`. O script remoto executa a partir do checkout do serviço, implanta o overlay por digest e exige a plataforma previamente implantada; o smoke ocorre no kind do runner.
 
-Antes de publicar: `uv run pytest tests/unitarios/test_cd.py`, `make check`, actionlint com shellcheck nos workflows e `make smoke`. O contrato local exige caminho literal e SHA completo minúsculo, serviço/inputs, needs, permissões, gatilhos, concorrência e os nove checks. O Dependabot `github-actions` já cobre a raiz e o pin reutilizável; até haver prova de um bump reconhecido, a atualização de S é supervisionada. Para reexecutar pela main com a resolução padrão dos commits:
+Antes de publicar: `uv run pytest tests/unitarios/test_cd.py`, `make check`, actionlint com shellcheck nos workflows e `make smoke`. O contrato local exige caminho literal e SHA completo minúsculo, serviço/inputs, needs, permissões, gatilhos, concorrência e os nove checks. Com o Dependabot arquivado, o pin do reutilizável é atualizado à mão. Para reexecutar pela main com a resolução padrão dos commits:
 
 ```bash
 gh workflow run cd.yml --ref main
